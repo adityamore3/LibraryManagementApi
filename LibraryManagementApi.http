@@ -1,0 +1,66 @@
+﻿@baseUrl = http://localhost:5041
+
+
+### Register
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "testuser@example.com",
+  "password": "Password123"
+}
+
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "password": "Password123"
+}
+
+
+### Paste the token here
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW1iZXJJZCI6IjEzIiwiZXhwIjoxNzYzMzY4MzI0fQ.1XlEBzJei9uzeSrNAml-sQdL76kWPQh_3xjTDhzHt-E
+
+
+### Books
+GET {{baseUrl}}/api/books
+
+
+### Borrow
+POST {{baseUrl}}/api/borrow
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "memberId": 3,
+  "bookId": 4
+}
+
+
+### Return
+POST {{baseUrl}}/api/borrow/return
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "borrowId": 8
+}
+
+
+### Top Borrowed
+GET {{baseUrl}}/api/reports/top-borrowed
+Authorization: Bearer {{token}}
+
+
+### Overdue
+GET {{baseUrl}}/api/reports/overdue
+Authorization: Bearer {{token}}
+
+
+### Member Borrowed
+GET {{baseUrl}}/api/reports/member/3/current
+Authorization: Bearer {{token}}
